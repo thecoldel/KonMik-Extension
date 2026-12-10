@@ -58,6 +58,35 @@
     "updated_at": "2026-12-10"
   },
   {
+    "id": "ext_reyume",
+    "pkg": "ext_reyume",
+    "name": "Re-Yume",
+    "author": "thecoldel",
+    "version": "1.0.3",
+    "type": "comic",
+    "lang": "id",
+    "status": "aman",
+    "nsfw": 0,
+    "featured": true,
+    "source_group": "personal",
+    "color": "#ff4757",
+    "file": "extensions/ext_reyume.js",
+    "local_source": "extensions/ext_reyume.js",
+    "icon": "https://www.re-yume.my.id/favicon.ico",
+    "website": "https://www.re-yume.my.id/",
+    "raw_url": "https://gist.githubusercontent.com/thecoldel/4b2108c61029aa736977ce217b1d721a96e/raw/reyume.js",
+    "source_url": "https://github.com/thecoldel/KonMik-Extension/blob/main/extensions/ext_reyume.js",
+    "description": "Ekstensi komik Re-Yume buatan thecoldel dengan ekstraksi cover dan judul otomatis berbasis Regex, parser sinopsis serta daftar chapter lengkap, dan pembaca gambar area reader.",
+    "tags": [
+      "Manga",
+      "Manhwa",
+      "Sub Indo",
+      "thecoldel",
+      "Re-Yume"
+    ],
+    "updated_at": "2026-12-10"
+  },
+  {
     "id": "ext_westmanga",
     "pkg": "ext_westmanga",
     "name": "Westmanga",
