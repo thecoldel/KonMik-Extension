@@ -1,355 +1,775 @@
 <!DOCTYPE html>
 <html lang="id" class="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KonMik Extension Library</title>
-    <!-- Google Fonts: Plus Jakarta Sans -->
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] },
-                    colors: { primary: '#FF7A00' }
-                }
-            }
-        }
-    </script>
-    <style>
-        .bg-grid {
-            background-size: 40px 40px;
-            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-                              linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KonMik Extension Hub — Katalog Ekstensi Modular &amp; Portal Ekosistem KonMik</title>
+  <meta name="description" content="Katalog ekstensi JavaScript modular pilihan untuk aplikasi baca komik &amp; novel KonMik Android — lengkap dengan 1-Tap Pasang, dokumentasi developer, dan rilis APK resmi." />
+  <meta name="theme-color" content="#ff7a00" />
 
-        @keyframes gradientMove {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="KonMik Extension Hub — Katalog Ekstensi Modular &amp; Portal Ekosistem KonMik" />
+  <meta property="og:description" content="Katalog ekstensi JavaScript modular pilihan untuk aplikasi baca komik &amp; novel KonMik Android — lengkap dengan 1-Tap Pasang, dokumentasi developer, dan rilis APK resmi." />
+  <meta property="og:url" content="https://konmik-extension.vercel.app" />
+  <meta property="og:site_name" content="KonMik Extension Hub" />
+  <meta property="og:image" content="assets/images/banner-showcase.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="KonMik Extension Hub — Katalog Ekstensi Modular &amp; Portal Ekosistem KonMik" />
+  <meta name="twitter:description" content="Katalog ekstensi JavaScript modular pilihan untuk aplikasi baca komik &amp; novel KonMik Android — lengkap dengan 1-Tap Pasang, dokumentasi developer, dan rilis APK resmi." />
 
-        .animated-gradient-text {
-            background: linear-gradient(270deg, #FF7A00, #ffbb77, #ff4500, #FF7A00);
-            background-size: 300% 300%;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: gradientMove 6s ease infinite;
-        }
+  <link rel="icon" href="favicon.ico" />
+  <link rel="manifest" href="manifest.webmanifest" />
 
-        .glow-bg {
-            position: absolute;
-            width: 450px;
-            height: 450px;
-            background: radial-gradient(circle, rgba(255, 122, 0, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
-            top: 10%;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: -1;
-            filter: blur(70px);
-            pointer-events: none;
-        }
+  <!-- Editorial & Technical Font Pairing (Dribbble Dark Editorial) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
 
-        .ext-card {
-            background: rgba(18, 18, 22, 0.85);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 1rem;
-            position: relative;
-            transition: all 0.3s ease;
-            overflow: hidden;
-        }
-
-        .ext-card::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            border-radius: 1rem;
-            background: linear-gradient(135deg, rgba(255, 122, 0, 0.25), rgba(255, 140, 0, 0.1), transparent 70%);
-            opacity: 0;
-            transition: opacity 0.3s ease;
-            z-index: 0;
-            pointer-events: none;
-        }
-
-        .ext-card:hover::after { opacity: 1; }
-        .ext-card:hover {
-            border-color: rgba(255, 122, 0, 0.5);
-            transform: translateY(-2px);
-            box-shadow: 0 10px 30px -10px rgba(255, 122, 0, 0.2);
-        }
-        .ext-content { position: relative; z-index: 1; }
-
-        .btn-gradient-copy {
-            background: linear-gradient(135deg, #FF7A00 0%, #ff9500 50%, #ffb703 100%);
-            color: white;
-            transition: opacity 0.2s ease, transform 0.2s ease;
-        }
-        .btn-gradient-copy:hover { opacity: 0.9; transform: scale(1.01); }
-
-        .btn-source {
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            color: #e4e4e7;
-            transition: all 0.2s ease;
-        }
-        .btn-source:hover {
-            background: rgba(255, 255, 255, 0.08);
-            color: #ffffff;
-            border-color: rgba(255, 255, 255, 0.2);
-        }
-
-        /* Kursor Estetik */
-        .cursor-glow {
-            width: 25px;
-            height: 25px;
-            background: linear-gradient(135deg, #FF7A00, #FFC061, #FF3D00);
-            border-radius: 50%;
-            position: fixed;
-            top: 0;
-            left: 0;
-            pointer-events: none;
-            z-index: 9999;
-            transform: translate(-50%, -50%);
-            filter: blur(12px);
-            opacity: 0.7;
-            will-change: transform;
-            display: none;
-        }
-    </style>
+  <link rel="stylesheet" href="assets/styles.css" />
 </head>
-<body class="bg-[#09090b] text-zinc-100 min-h-screen font-sans selection:bg-primary selection:text-white bg-grid relative overflow-x-hidden antialiased">
-    
-    <div class="cursor-glow"></div>
-    <div class="glow-bg"></div>
+<body>
+  <!-- Ambient Background Layers -->
+  <div class="bg-canvas" aria-hidden="true">
+    <div class="bg-grid-pattern"></div>
+    <div class="bg-orb bg-orb-top"></div>
+    <div class="bg-orb bg-orb-side"></div>
+    <div class="bg-noise"></div>
+  </div>
 
-    <!-- Navbar -->
-    <header class="border-b border-zinc-800/80 bg-[#09090b]/80 backdrop-blur-md sticky top-0 z-50">
-        <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary shadow-inner">
-                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
-                    </svg>
-                </div>
-                <span class="font-bold text-sm tracking-tight text-zinc-200">KonMik Extensions</span>
-            </div>
-            
-            <div class="flex items-center gap-2">
-                <a href="https://github.com/thecoldel" target="_blank" class="text-xs bg-zinc-900 hover:bg-zinc-800 text-zinc-300 px-3.5 py-2 rounded-xl border border-zinc-800 transition-all font-medium flex items-center gap-1.5 shadow-sm">
-                    <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-                    GitHub
-                </a>
-                <a href="index.json" target="_blank" class="text-xs bg-primary/10 hover:bg-primary/20 text-primary px-3.5 py-2 rounded-xl border border-primary/20 transition-all font-semibold flex items-center gap-1.5 shadow-sm">
-                    Extension (JSON)
-                </a>
-            </div>
-        </div>
-    </header>
+  <!-- Floating Glass Navigation -->
+  <header id="navbar" class="navbar">
+    <div class="nav-inner">
+      <a href="#top" class="brand-lockup" aria-label="KonMik Extension Hub Home">
+        <span class="brand-avatar">
+          <img src="assets/images/citsune.jpg" alt="Citsune" />
+        </span>
+        <span class="brand-wordmark">
+          <img src="assets/images/konmik-logo.png" alt="KonMik" class="brand-logo-img" />
+          <span class="brand-sub-pill">
+            <span class="brand-owner" id="nav-owner">thecoldel</span>
+            <span class="brand-sep">&bull;</span>
+            <span id="nav-app-version">v1.6.2</span>
+          </span>
+        </span>
+      </a>
 
-    <!-- Hero Section -->
-    <section class="max-w-4xl mx-auto px-4 pt-16 pb-12 text-center relative">
-        <div class="inline-block mb-4 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold tracking-wide uppercase">
-            Personal Extension Collection
-        </div>
-        
-        <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight mb-4">
-            KonMik <span class="animated-gradient-text">Extension Library</span>
-        </h1>
-        
-        <p class="text-zinc-400 text-sm sm:text-base max-w-xl mx-auto font-normal">
-            Kumpulan ekstensi pembaca komik buatan, dikelola, dan dikoleksi secara mandiri dengan performa terbaik.
-        </p>
+      <nav class="nav-links" aria-label="Navigasi Utama">
+        <a href="#catalog" class="nav-link">Katalog</a>
+        <a href="#bento" class="nav-link">Ekosistem</a>
+        <a href="#developer" class="nav-link">Developer</a>
+        <a href="#download" class="nav-link">Unduh APK</a>
+        <a href="index.json" target="_blank" rel="noopener noreferrer" class="nav-json-pill">
+          <span class="dot-live"></span>
+          <span>index.json</span>
+        </a>
+      </nav>
 
-        <div class="grid grid-cols-2 gap-4 max-w-sm mx-auto mt-8">
-            <div class="bg-zinc-900/60 border border-zinc-800/80 rounded-2xl p-4 backdrop-blur shadow-lg">
-                <div id="stat-total" class="text-2xl font-extrabold text-primary">0</div>
-                <div class="text-xs text-zinc-400 mt-1 font-medium">Total Extensions</div>
-            </div>
-            <div class="bg-zinc-900/60 border border-zinc-800/80 rounded-2xl p-4 backdrop-blur shadow-lg">
-                <div class="text-2xl font-extrabold text-zinc-100">ID</div>
-                <div class="text-xs text-zinc-400 mt-1 font-medium">Language Region</div>
-            </div>
+      <div class="nav-actions">
+        <a id="nav-github-link" href="https://github.com/thecoldel/KonMik-Extension" target="_blank" rel="noopener noreferrer" class="icon-btn hide-sm" title="GitHub Repository" aria-label="GitHub Repository">
+          <svg viewBox="0 0 24 24" fill="currentColor" class="icon-svg"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        </a>
+
+        <!-- Split APK Dropdown -->
+        <div class="dropdown-wrap hide-xs" id="apk-dropdown-wrap">
+          <div class="split-cta">
+            <a id="nav-apk-main" href="#" class="split-cta-main">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="icon-svg-sm"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Unduh APK</span>
+            </a>
+            <button type="button" id="apk-dropdown-btn" class="split-cta-caret" aria-label="Pilih Varian APK" aria-expanded="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" class="icon-svg-xs"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+          <div id="apk-dropdown-menu" class="dropdown-menu" role="menu">
+            <div class="dropdown-heading">Pilih Arsitektur Android</div>
+            <a id="dd-apk-main" href="#" class="dropdown-item" role="menuitem">
+              <span class="dd-dot dd-dot-orange"></span>
+              <div>
+                <strong>Versi Utama (64-bit)</strong>
+                <small>Rekomendasi mayoritas HP &bull; ~37 MB</small>
+              </div>
+            </a>
+            <a id="dd-apk-arm32" href="#" class="dropdown-item" role="menuitem">
+              <span class="dd-dot dd-dot-amber"></span>
+              <div>
+                <strong>Versi ARM 32-bit</strong>
+                <small>Untuk perangkat Android lama &bull; ~36 MB</small>
+              </div>
+            </a>
+            <a id="dd-apk-universal" href="#" class="dropdown-item" role="menuitem">
+              <span class="dd-dot dd-dot-violet"></span>
+              <div>
+                <strong>Versi Universal (Anti-Gagal)</strong>
+                <small>Semua arsitektur &amp; emulator &bull; ~99 MB</small>
+              </div>
+            </a>
+            <button type="button" class="dropdown-helper" data-open-playprotect>
+              Panduan lewati Play Protect &rarr;
+            </button>
+          </div>
         </div>
+
+        <button type="button" id="mobile-menu-btn" class="icon-btn show-mobile" aria-label="Buka menu navigasi" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-svg"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-drawer" class="mobile-drawer" hidden>
+      <a href="#catalog" class="mobile-link">Katalog Ekstensi</a>
+      <a href="#bento" class="mobile-link">Ekosistem &amp; Preview</a>
+      <a href="#developer" class="mobile-link">Dokumentasi Developer</a>
+      <a href="#download" class="mobile-link">Unduh KonMik APK</a>
+      <a href="index.json" target="_blank" rel="noopener noreferrer" class="mobile-link">Buka index.json (Raw)</a>
+      <div class="mobile-drawer-ctas">
+        <a id="mob-apk-main" href="#" class="btn btn-primary btn-full">Download APK Utama (64-bit)</a>
+        <button type="button" class="btn btn-ghost btn-full" data-open-playprotect>Panduan Play Protect</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ================================================================
+         HERO SECTION — Editorial Asymmetric Split + Dribbble Bento Deck
+         ================================================================ -->
+    <section class="hero-section">
+      <div class="hero-banner-backdrop" aria-hidden="true">
+        <img src="assets/images/banner-showcase.jpg" alt="" />
+        <div class="hero-banner-fade"></div>
+      </div>
+
+      <div class="container hero-grid">
+        <!-- Left Column: Editorial Headline & CTAs -->
+        <div class="hero-copy">
+          <div class="hero-eyebrow-row">
+            <span class="pill-ember">
+              <span class="dot-live"></span>
+              <span>KonMik Extension Hub</span>
+            </span>
+            <span id="env-badge" class="pill-env" title="Deteksi lingkungan browser / WebView aplikasi KonMik">
+              Web Browser Mode
+            </span>
+          </div>
+
+          <h1 class="hero-title">
+            Ekstensi Komik
+            <span class="serif-accent shimmer-text">Modular</span><br />
+            Siap Pasang 1-Tap.
+          </h1>
+
+          <p class="hero-subtitle">
+            Katalog ekstensi JavaScript kurasi <strong id="hero-owner">thecoldel</strong> dan komunitas untuk
+            <strong>KonMik Android</strong>. Dirancang ringan, aman, transparan, dan terintegrasi langsung dengan
+            bridge instalasi WebView &amp; deep-link aplikasi.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#catalog" class="btn btn-primary btn-lg">
+              <span>Jelajahi Katalog</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="icon-svg-sm"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+            </a>
+            <button type="button" id="hero-copy-index-btn" class="btn btn-glass btn-lg">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-svg-sm"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Salin index.json</span>
+            </button>
+            <button type="button" class="btn btn-subtle btn-lg" data-open-playprotect>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-svg-sm"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span>Play Protect</span>
+            </button>
+          </div>
+
+          <!-- Telemetry Strip -->
+          <div class="telemetry-strip">
+            <div class="telemetry-cell">
+              <span class="telemetry-value" id="stat-total">00</span>
+              <span class="telemetry-label">Total Ekstensi</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-value text-ember" id="stat-personal">00</span>
+              <span class="telemetry-label">Karya thecoldel</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-value" id="stat-region">ID</span>
+              <span class="telemetry-label">Bahasa Utama</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-value text-emerald">1-Tap</span>
+              <span class="telemetry-label">KonMik Bridge</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Dribbble Layered Spotlight Deck -->
+        <div class="hero-deck">
+          <div class="deck-card spotlight-card">
+            <div class="deck-header">
+              <div class="deck-header-left">
+                <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="mono-label">featured-modules.json</span>
+              </div>
+              <span class="badge-safe">
+                <span class="dot-live"></span>
+                Live Registry
+              </span>
+            </div>
+
+            <!-- Dynamic Featured Mini-Cards -->
+            <div id="hero-featured-list" class="deck-featured-list"></div>
+
+            <!-- Companion Footer inside Deck -->
+            <div class="deck-companion">
+              <div class="companion-avatar">
+                <img src="assets/images/citsune.jpg" alt="Citsune AI" />
+              </div>
+              <div class="companion-text">
+                <strong>Terintegrasi KonMik &amp; Citsune AI</strong>
+                <span>100% bebas iklan pop-up &bull; Cloudflare DoH bawaan</span>
+              </div>
+              <a href="#download" class="companion-cta" title="Download KonMik APK">
+                <span>APK</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="icon-svg-xs"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- Main Content -->
-    <main class="max-w-5xl mx-auto px-4 pb-20">
-        
-        <div class="mb-8 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-zinc-800/80 pt-8">
-            <div>
-                <h2 class="text-xl font-bold tracking-tight">Featured Extensions</h2>
-                <p class="text-xs text-zinc-400 mt-0.5">Pilih ekstensi dan pasang ke aplikasi pembaca komik.</p>
+    <!-- ================================================================
+         EXTENSION INDEX / DIRECTORY — Command Toolbar + Cards + List
+         ================================================================ -->
+    <section id="catalog" class="section">
+      <div class="container">
+        <div class="section-head-split">
+          <div>
+            <span class="section-eyebrow">Direktori Modular JavaScript</span>
+            <h2 class="section-title">
+              Katalog Ekstensi <span class="serif-accent shimmer-text">Terpilih</span>
+            </h2>
+            <p class="section-desc">
+              Pasang langsung ke aplikasi KonMik dengan <strong>1-Tap Pasang</strong>, salin tautan raw script, atau inspeksi kode sumber sebelum memasang.
+            </p>
+          </div>
+          <div class="section-head-actions">
+            <button type="button" id="toggle-guide-btn" class="btn btn-glass" aria-expanded="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-svg-sm"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              <span>Cara Pasang</span>
+            </button>
+            <a id="submit-discord-link" href="https://discord.gg/DYD7PtzQrd" target="_blank" rel="noopener noreferrer" class="btn btn-discord">
+              <span>Submit di Discord</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Collapsible Quick Install Guide -->
+        <div id="install-guide-drawer" class="guide-drawer" hidden>
+          <div class="guide-grid">
+            <div class="guide-step">
+              <div class="guide-step-badge">01 &bull; 1-Tap WebView</div>
+              <h3>Pasang Otomatis dari Dalam KonMik</h3>
+              <p>
+                Buka halaman ini melalui menu <strong>Cari Ekstensi</strong> di aplikasi KonMik, lalu ketuk
+                <strong>Pasang ke KonMik</strong>. Skrip otomatis terunduh dan aktif tanpa salin tempel manual.
+              </p>
             </div>
-            <div class="w-full sm:w-72">
-                <input type="text" id="search-input" placeholder="Cari ekstensi..." 
-                    class="w-full bg-zinc-900/80 border border-zinc-800 text-sm rounded-xl px-4 py-2.5 focus:outline-none focus:border-primary text-zinc-100 placeholder-zinc-500 transition-all shadow-sm cursor-text">
+            <div class="guide-step">
+              <div class="guide-step-badge">02 &bull; Browser Eksternal</div>
+              <h3>Deep-Link atau Salin Raw URL (.js)</h3>
+              <p>
+                Dari browser biasa, tombol <strong>Pasang</strong> akan memicu tautan <code>konmik://extension/install</code>.
+                Atau tekan <strong>Copy URL</strong> lalu tempel di <strong>Jelajah &rarr; Pengaturan Sumber &rarr; Tambah Ekstensi</strong>.
+              </p>
             </div>
+          </div>
         </div>
 
-        <div id="extension-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <!-- Kartu akan dirender di sini oleh JavaScript -->
+        <!-- Dribbble Command Toolbar -->
+        <div class="command-bar">
+          <div class="filter-tabs" id="filter-tabs" role="tablist" aria-label="Filter Ekstensi">
+            <button type="button" class="filter-tab is-active" data-filter="all" role="tab" aria-selected="true">
+              Semua <span class="tab-count" data-count="all">0</span>
+            </button>
+            <button type="button" class="filter-tab" data-filter="personal" role="tab" aria-selected="false">
+              by thecoldel <span class="tab-count" data-count="personal">0</span>
+            </button>
+            <button type="button" class="filter-tab" data-filter="comic" role="tab" aria-selected="false">
+              Komik <span class="tab-count" data-count="comic">0</span>
+            </button>
+            <button type="button" class="filter-tab" data-filter="novel" role="tab" aria-selected="false">
+              Novel <span class="tab-count" data-count="novel">0</span>
+            </button>
+            <button type="button" class="filter-tab" data-filter="community" role="tab" aria-selected="false">
+              Komunitas <span class="tab-count" data-count="community">0</span>
+            </button>
+          </div>
+
+          <div class="command-controls">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="search-icon"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input
+                type="search"
+                id="search-input"
+                placeholder="Cari ekstensi, tag, author..."
+                autocomplete="off"
+                aria-label="Cari ekstensi"
+              />
+              <kbd class="kbd-hint" aria-hidden="true">/</kbd>
+            </div>
+
+            <select id="sort-select" class="select-control" aria-label="Urutkan ekstensi">
+              <option value="featured">Urut: Unggulan</option>
+              <option value="name">Urut: Nama A–Z</option>
+              <option value="version">Urut: Versi Terbaru</option>
+            </select>
+
+            <label id="nsfw-toggle-wrap" class="nsfw-toggle" title="Tampilkan ekstensi 18+">
+              <input type="checkbox" id="nsfw-toggle" />
+              <span>18+</span>
+            </label>
+
+            <div class="view-switcher" role="group" aria-label="Mode tampilan">
+              <button type="button" class="view-btn is-active" data-view="grid" title="Tampilan Grid" aria-label="Tampilan Grid">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="icon-svg-sm"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+              </button>
+              <button type="button" class="view-btn" data-view="list" title="Tampilan Ringkas" aria-label="Tampilan Ringkas">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="icon-svg-sm"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>
+              </button>
+            </div>
+          </div>
         </div>
 
-        <div id="empty-state" class="hidden text-center py-16">
-            <p class="text-zinc-500 text-sm">Ekstensi tidak ditemukan.</p>
+        <!-- Dynamic Catalog Grid / List -->
+        <div id="extension-grid" class="extension-grid" data-view="grid"></div>
+
+        <!-- Empty State -->
+        <div id="empty-state" class="empty-state" hidden>
+          <div class="empty-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="icon-svg-lg"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </div>
+          <h3>Ekstensi tidak ditemukan</h3>
+          <p>Coba kata kunci lain atau kembalikan filter ke <strong>Semua</strong>.</p>
+          <button type="button" id="reset-filters-btn" class="btn btn-glass">Reset Filter</button>
         </div>
-    </main>
+      </div>
+    </section>
 
-    <footer class="border-t border-zinc-800/80 py-6 text-center text-xs text-zinc-500">
-        <p>© 2026 • Powered by GitHub & Vercel</p>
-    </footer>
+    <!-- ================================================================
+         DRIBBBLE BENTO ECOSYSTEM SHOWCASE (12-Column Asymmetric Grid)
+         ================================================================ -->
+    <section id="bento" class="section section-alt">
+      <div class="container">
+        <div class="section-head-center">
+          <span class="section-eyebrow">Ekosistem KonMik Android</span>
+          <h2 class="section-title">
+            Dirancang Untuk Pengalaman Baca <span class="serif-accent shimmer-text">Tanpa Gangguan</span>
+          </h2>
+          <p class="section-desc">
+            Perpaduan antarmuka gelap estetik, 10+ server bawaan dengan bypass DoH otomatis, asisten AI Citsune, dan katalog ekstensi JS terbuka.
+          </p>
+        </div>
 
-    <!-- SCRIPT JAVASCRIPT -->
-    <script>
-        // Data Fallback (Cadangan jika index.json gagal dimuat)
-        let allExtensions = [
-            {
-                "name": "Wurmz",
-                "author": "Konmik",
-                "version": "2.9.0",
-                "pkg": "ext_wurmz",
-                "lang": "id",
-                "file": "ext_wurmz.js",
-                "icon": "https://wurmz.net/favicon.ico",
-                "website": "https://wurmz.net",
-                "raw_url": "https://gist.githubusercontent.com/thecoldel/934363a459f6de5e3d2b73085bbc6b4a/raw/wurmz.js",
-                "nsfw": 0
-            }
-        ];
+        <div class="bento-grid">
+          <!-- Bento 1 (Span 7): Interactive App Screenshots Showcase -->
+          <article class="bento-card bento-span-7 spotlight-card">
+            <div class="bento-top-row">
+              <div>
+                <span class="bento-kicker">Preview Aplikasi Nyata</span>
+                <h3 class="bento-title" id="ss-tagline">Eksplorasi Ribuan Komik Tanpa Batas</h3>
+              </div>
+              <div class="ss-controls-inline">
+                <button type="button" id="ss-prev" class="mini-icon-btn" aria-label="Slide sebelumnya">&lsaquo;</button>
+                <button type="button" id="ss-play-toggle" class="mini-pill-btn" title="Autoplay">Auto</button>
+                <button type="button" id="ss-next" class="mini-icon-btn" aria-label="Slide berikutnya">&rsaquo;</button>
+              </div>
+            </div>
 
-        // Fungsi Copy URL tanpa Alert
-        window.copyExtensionUrl = function(btnElement, url) {
-            navigator.clipboard.writeText(url).then(() => {
-                const originalHtml = btnElement.innerHTML;
-                btnElement.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg> Tersalin!`;
-                setTimeout(() => { btnElement.innerHTML = originalHtml; }, 2000);
-            }).catch(err => console.error('Gagal menyalin:', err));
-        };
+            <div class="ss-tabs" id="ss-tabs"></div>
 
-        document.addEventListener('DOMContentLoaded', () => {
-            
-            // Kursor Glow Estetik
-            const cursorGlow = document.querySelector('.cursor-glow');
-            if (cursorGlow) {
-                document.addEventListener('mousemove', (e) => {
-                    cursorGlow.style.display = 'block';
-                    requestAnimationFrame(() => {
-                        cursorGlow.style.transform = `translate(calc(${e.clientX}px - 50%), calc(${e.clientY}px - 50%))`;
-                    });
-                });
-                document.addEventListener('mouseleave', () => {
-                    cursorGlow.style.display = 'none';
-                });
-            }
+            <div class="ss-stage">
+              <div class="phone-frame">
+                <div class="phone-notch" aria-hidden="true"></div>
+                <img id="ss-image" src="assets/images/screenshots/ss_home.jpg" alt="Preview KonMik" />
+              </div>
 
-            // Render Kartu Ekstensi
-            function renderExtensions(extensionsToRender) {
-                const grid = document.getElementById('extension-grid');
-                const emptyState = document.getElementById('empty-state');
-                
-                if (!grid || !emptyState) return;
-                grid.innerHTML = '';
+              <div class="ss-info">
+                <p id="ss-desc" class="bento-copy"></p>
+                <ul id="ss-highlights" class="ss-highlights"></ul>
+                <div class="ss-progress-track" aria-hidden="true">
+                  <div id="ss-progress-bar" class="ss-progress-fill"></div>
+                </div>
+              </div>
+            </div>
+          </article>
 
-                if (!Array.isArray(extensionsToRender) || extensionsToRender.length === 0) {
-                    emptyState.classList.remove('hidden');
-                    return;
-                } else {
-                    emptyState.classList.add('hidden');
-                }
+          <!-- Bento 2 (Span 5): Citsune AI Pop-Out Stage -->
+          <article class="bento-card bento-span-5 bento-citsune spotlight-card">
+            <div class="bento-kicker">Asisten AI Resmi KonMik</div>
+            <h3 class="bento-title">Temui Citsune, Teman Bacamu</h3>
+            <p class="bento-copy">
+              Rekomendasi komik sesuai mood harian, rekap cepat bab sebelumnya, hingga gamifikasi KonPoin, klan, dan gacha border avatar.
+            </p>
 
-                let cardsHTML = '';
-                extensionsToRender.forEach((ext) => {
-                    // LOGIKA OTOMATIS: 
-                    // Jika ada raw_url, pakai itu. Jika tidak ada, otomatis buat link raw dari repository GitHub Anda.
-                    const rawFileUrl = ext.raw_url || `https://raw.githubusercontent.com/thecoldel/KonMik-Extension/main/${ext.file || ''}`;
-                    const sourceFileUrl = `https://github.com/thecoldel/KonMik-Extension/blob/main/${ext.file || ''}`;
+            <div class="citsune-stage">
+              <div class="citsune-halo" aria-hidden="true"></div>
+              <img src="assets/images/citsune-pose.webp" alt="Maskot Citsune KonMik" class="citsune-art" />
+            </div>
 
-                    cardsHTML += `
-                        <div class="ext-card p-5 flex flex-col justify-between gap-5 shadow-lg relative cursor-default">
-                            <div class="ext-content flex flex-col gap-5">
-                                <div class="flex items-start gap-4">
-                                    <img src="${ext.icon || ''}" alt="${ext.name}" class="w-14 h-14 rounded-xl bg-zinc-900 object-cover p-1.5 border border-zinc-800 shrink-0 shadow-inner">
-                                    <div class="min-w-0 flex-1">
-                                        <div class="flex items-center justify-between gap-2 flex-wrap mb-1">
-                                            <h3 class="font-bold text-base text-zinc-100 tracking-tight">${ext.name || 'Unknown'}</h3>
-                                            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 shadow-sm">
-                                                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                                                <span>On</span>
-                                            </div>
-                                        </div>
-                                        <p class="text-xs text-zinc-400">Oleh: <span class="text-zinc-300 font-semibold">${ext.author || '-'}</span></p>
-                                        <div class="flex items-center gap-2 mt-2">
-                                            <span class="bg-primary/10 text-primary text-[10px] font-extrabold px-2 py-0.5 rounded uppercase tracking-wider border border-primary/20">${ext.lang || 'ID'}</span>
-                                            <span class="text-[11px] text-zinc-500 bg-zinc-900 px-2 py-0.5 rounded-md font-mono border border-zinc-800">v${ext.version || '1.0'}</span>
-                                        </div>
-                                    </div>
-                                </div>
+            <div class="pill-matrix">
+              <span class="micro-pill"><i class="dot-orange"></i>Ekstensi Modular JS</span>
+              <span class="micro-pill"><i class="dot-emerald"></i>100% Bebas Pop-Up</span>
+              <span class="micro-pill"><i class="dot-amber"></i>Mode Baca Ultra HD</span>
+              <span class="micro-pill"><i class="dot-violet"></i>Klan &amp; Leaderboard</span>
+            </div>
+          </article>
 
-                                <div class="grid grid-cols-2 gap-2 pt-2 border-t border-zinc-800/60">
-                                    <button onclick="copyExtensionUrl(this, '${rawFileUrl}')" 
-                                        class="btn-gradient-copy text-xs font-semibold py-2.5 px-3 rounded-xl shadow-sm flex items-center justify-center gap-2 relative z-10">
-                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path></svg>
-                                        Copy URL
-                                    </button>
-                                    <a href="${sourceFileUrl}" target="_blank" 
-                                        class="btn-source text-xs font-semibold py-2.5 px-3 rounded-xl shadow-sm flex items-center justify-center gap-1.5 relative z-10 cursor-pointer">
-                                        Source 
-                                        <svg class="w-3.5 h-3.5 text-zinc-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-                                    </a>
-                                </div>
-                            </div>
+          <!-- Bento 3 (Span 4): Built-in Servers + DoH -->
+          <article class="bento-card bento-span-4 spotlight-card">
+            <div class="bento-icon-box box-orange">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="icon-svg"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            </div>
+            <h3 class="bento-title-sm">10+ Server Bawaan &amp; DoH</h3>
+            <p class="bento-copy">
+              Langsung siap baca tanpa setup. Dilengkapi Cloudflare DNS-over-HTTPS (DoH) otomatis agar lancar tanpa VPN.
+            </p>
+            <div id="builtin-sources-list" class="tag-cloud"></div>
+          </article>
 
-                            ${ext.website ? `
-                                <a href="${ext.website}" target="_blank" class="ext-content w-full bg-primary/10 hover:bg-primary/20 text-primary border border-primary/20 text-xs font-bold py-2.5 rounded-xl transition-all text-center flex items-center justify-center gap-1.5 shadow-sm relative z-10 cursor-pointer">
-                                    Visit Website 
-                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-                                </a>
-                            ` : ''}
-                        </div>
-                    `;
-                });
-                grid.innerHTML = cardsHTML;
-            }
+          <!-- Bento 4 (Span 4): Live JSON Registry Endpoints -->
+          <article class="bento-card bento-span-4 spotlight-card">
+            <div class="bento-icon-box box-indigo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="icon-svg"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <h3 class="bento-title-sm">Endpoint JSON Siap Pakai</h3>
+            <p class="bento-copy">
+              Mendukung CORS penuh untuk aplikasi KonMik maupun alat agregator pihak ketiga.
+            </p>
+            <div class="endpoint-stack">
+              <div class="endpoint-row">
+                <div>
+                  <code>index.json</code>
+                  <small>Katalog penuh (Personal + Komunitas)</small>
+                </div>
+                <div class="endpoint-btns">
+                  <button type="button" class="tiny-btn" data-copy-endpoint="index.json">Copy</button>
+                  <a href="index.json" target="_blank" rel="noopener noreferrer" class="tiny-btn">Buka</a>
+                </div>
+              </div>
+              <div class="endpoint-row">
+                <div>
+                  <code>personal-index.json</code>
+                  <small>Khusus karya thecoldel (format klasik)</small>
+                </div>
+                <div class="endpoint-btns">
+                  <button type="button" class="tiny-btn" data-copy-endpoint="personal-index.json">Copy</button>
+                  <a href="personal-index.json" target="_blank" rel="noopener noreferrer" class="tiny-btn">Buka</a>
+                </div>
+              </div>
+            </div>
+          </article>
 
-            // Ambil Data dari index.json
-            async function loadData() {
-                try {
-                    const response = await fetch('index.json?t=' + Date.now());
-                    if (response.ok) {
-                        const data = await response.json();
-                        if (Array.isArray(data) && data.length > 0) {
-                            allExtensions = data;
-                        }
-                    }
-                } catch (error) {
-                    console.log('Gagal fetch JSON. Menggunakan data bawaan.');
-                }
-                
-                const statTotal = document.getElementById('stat-total');
-                if (statTotal) {
-                    statTotal.innerText = String(allExtensions.length).padStart(2, '0');
-                }
-                renderExtensions(allExtensions);
-            }
+          <!-- Bento 5 (Span 4): Play Protect & Offline CBZ -->
+          <article class="bento-card bento-span-4 spotlight-card">
+            <div class="bento-icon-box box-emerald">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="icon-svg"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+            </div>
+            <h3 class="bento-title-sm">Aman &amp; Bebas Iklan</h3>
+            <p class="bento-copy">
+              Sideload APK aman bebas iklan pop-up, dilengkapi unduhan offline format <code>.cbz</code> dan panduan mengatasi Play Protect.
+            </p>
+            <button type="button" class="btn btn-glass btn-full mt-auto" data-open-playprotect>
+              Buka Panduan Play Protect (2 Langkah)
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
 
-            // Fitur Search
-            const searchInput = document.getElementById('search-input');
-            if (searchInput) {
-                searchInput.addEventListener('input', (e) => {
-                    const keyword = e.target.value.toLowerCase();
-                    const filtered = allExtensions.filter(ext => 
-                        (ext.name && ext.name.toLowerCase().includes(keyword)) || 
-                        (ext.author && ext.author.toLowerCase().includes(keyword))
-                    );
-                    renderExtensions(filtered);
-                });
-            }
+    <!-- ================================================================
+         DEVELOPER SPECIFICATION — Interactive Tabbed Code Studio
+         ================================================================ -->
+    <section id="developer" class="section">
+      <div class="container">
+        <div class="dev-grid">
+          <div class="dev-intro">
+            <span class="section-eyebrow">Untuk Developer &amp; Kontributor</span>
+            <h2 class="section-title">
+              Bangun Ekstensi <span class="serif-accent shimmer-text">JavaScript</span> Sendiri
+            </h2>
+            <p class="section-desc">
+              KonMik menjalankan engine ekstensi JavaScript ringan. Cukup definisikan header metadata dan 3 fungsi utama
+              (<code>getList</code>, <code>getDetail</code>, <code>getChapterImages</code>), lalu publikasikan lewat GitHub atau Gist.
+            </p>
 
-            loadData();
-        });
-    </script>
+            <div class="dev-checklist">
+              <div class="dev-check-item">
+                <span class="check-num">01</span>
+                <div>
+                  <strong>Header Komentar Wajib</strong>
+                  <p>Awali ID dengan prefix <code>ext_</code> tanpa spasi agar terdeteksi otomatis oleh KonMik.</p>
+                </div>
+              </div>
+              <div class="dev-check-item">
+                <span class="check-num">02</span>
+                <div>
+                  <strong>Kontrak <code>KonmikExtension</code></strong>
+                  <p>Kembalikan <code>{ manga_list }</code>, detail chapter, dan array URL gambar chapter.</p>
+                </div>
+              </div>
+              <div class="dev-check-item">
+                <span class="check-num">03</span>
+                <div>
+                  <strong>Auto-Sync ke <code>index.json</code></strong>
+                  <p>Daftarkan ke <code>Config and setup/extensions.catalog.json</code> dan jalankan <code>setup.ps1</code>.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="dev-links-row">
+              <a id="dev-repo-link" href="https://github.com/thecoldel/KonMik-Extension" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                Repo thecoldel/KonMik-Extension
+              </a>
+              <a id="dev-official-ext-link" href="https://github.com/Faaizhamdhy/KonMIk-Extension-" target="_blank" rel="noopener noreferrer" class="btn btn-glass">
+                Repo Resmi Komunitas
+              </a>
+            </div>
+          </div>
+
+          <!-- Code Terminal Window -->
+          <div class="code-studio">
+            <div class="code-studio-bar">
+              <div class="code-tabs" role="tablist">
+                <button type="button" class="code-tab is-active" data-code-tab="header">Header Metadata</button>
+                <button type="button" class="code-tab" data-code-tab="contract">KonmikExtension</button>
+                <button type="button" class="code-tab" data-code-tab="json">index.json</button>
+              </div>
+              <button type="button" id="copy-dev-code-btn" class="tiny-btn">Salin Kode</button>
+            </div>
+            <pre class="code-studio-body"><code id="dev-code-output"></code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         DOWNLOAD & COMMUNITY BANNER
+         ================================================================ -->
+    <section id="download" class="section section-alt">
+      <div class="container">
+        <div class="cta-banner spotlight-card">
+          <div class="cta-banner-head">
+            <span class="section-eyebrow">Aplikasi Android Resmi</span>
+            <h2 class="section-title">
+              Siap Membaca Lebih <span class="serif-accent shimmer-text">Nyaman?</span>
+            </h2>
+            <p class="section-desc">
+              Unduh KonMik <strong id="cta-app-version">v1.6.2</strong> sesuai arsitektur perangkatmu, lalu pasang seluruh ekstensi dari halaman ini dalam satu sentuhan.
+            </p>
+          </div>
+
+          <div class="apk-grid">
+            <a id="cta-apk-main" href="#" class="apk-card apk-card-primary">
+              <span class="apk-badge">Rekomendasi</span>
+              <h3>Versi Utama (64-bit)</h3>
+              <p>Performa optimal untuk mayoritas smartphone Android modern.</p>
+              <div class="apk-meta">
+                <span>arm64-v8a &bull; ~37 MB</span>
+                <strong>Download &rarr;</strong>
+              </div>
+            </a>
+
+            <a id="cta-apk-arm32" href="#" class="apk-card">
+              <span class="apk-badge badge-amber">HP Lama</span>
+              <h3>Versi ARM 32-bit</h3>
+              <p>Alternatif ringan bila perangkat tidak mendukung arsitektur 64-bit.</p>
+              <div class="apk-meta">
+                <span>armeabi-v7a &bull; ~36 MB</span>
+                <strong>Download &rarr;</strong>
+              </div>
+            </a>
+
+            <a id="cta-apk-universal" href="#" class="apk-card">
+              <span class="apk-badge badge-violet">Anti-Gagal</span>
+              <h3>Versi Universal</h3>
+              <p>Mendukung semua tipe perangkat Android dan emulator PC.</p>
+              <div class="apk-meta">
+                <span>All ABI &bull; ~99 MB</span>
+                <strong>Download &rarr;</strong>
+              </div>
+            </a>
+          </div>
+
+          <div class="community-row">
+            <a id="cta-discord" href="https://discord.gg/DYD7PtzQrd" target="_blank" rel="noopener noreferrer" class="btn btn-discord">
+              Join Discord Komunitas
+            </a>
+            <a id="cta-whatsapp" href="https://chat.whatsapp.com/C0yDtiNTcmV05s4jQwPXNA" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+              Join WhatsApp Komunitas
+            </a>
+            <button type="button" class="btn btn-glass" data-open-playprotect>
+              Panduan Play Protect
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand-lockup">
+          <span class="brand-avatar">
+            <img src="assets/images/citsune.jpg" alt="KonMik" />
+          </span>
+          <img src="assets/images/konmik-logo.png" alt="KonMik" class="brand-logo-img" />
+        </div>
+        <p>
+          Portal katalog ekstensi modular untuk KonMik Android. Dikelola oleh <strong id="footer-owner">thecoldel</strong> dan terinspirasi dari ekosistem resmi <strong>KonMik</strong>.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navigasi</h4>
+        <a href="#catalog">Katalog Ekstensi</a>
+        <a href="#bento">Ekosistem &amp; Preview</a>
+        <a href="#developer">Spesifikasi JS</a>
+        <a href="#download">Unduh APK</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Endpoint &amp; Repo</h4>
+        <a href="index.json" target="_blank" rel="noopener noreferrer">index.json (Full)</a>
+        <a href="personal-index.json" target="_blank" rel="noopener noreferrer">personal-index.json</a>
+        <a id="footer-repo" href="https://github.com/thecoldel/KonMik-Extension" target="_blank" rel="noopener noreferrer">GitHub KonMik-Extension</a>
+        <a id="footer-official" href="https://konmik.konkon.id" target="_blank" rel="noopener noreferrer">KonMik Official Web</a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="footer-year">2026</span> KonMik Extension Hub &bull; Curated by <span id="footer-owner-inline">thecoldel</span></p>
+      <p>Powered by GitHub &amp; Vercel &bull; 100% Open Source</p>
+    </div>
+  </footer>
+
+  <!-- ================================================================
+       MODAL 1: EXTENSION INSPECTOR & SOURCE VIEWER
+       ================================================================ -->
+  <div id="inspector-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="insp-title">
+    <div class="modal-panel modal-panel-lg">
+      <div class="modal-head">
+        <div class="insp-title-wrap">
+          <div class="insp-icon-wrap" id="insp-icon-wrap"></div>
+          <div>
+            <h3 id="insp-title">Extension Inspector</h3>
+            <p id="insp-sub" class="mono-label"></p>
+          </div>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal="inspector-modal" aria-label="Tutup inspector">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <p id="insp-desc" class="insp-desc"></p>
+
+        <div class="insp-meta-grid" id="insp-meta-grid"></div>
+
+        <div class="insp-url-box">
+          <span class="mono-label">Raw Script URL</span>
+          <div class="insp-url-row">
+            <code id="insp-raw-url"></code>
+            <button type="button" id="insp-copy-url" class="tiny-btn">Salin</button>
+          </div>
+        </div>
+
+        <div class="insp-code-wrap">
+          <div class="insp-code-head">
+            <span id="insp-file-label" class="mono-label">source.js</span>
+            <div class="endpoint-btns">
+              <button type="button" id="insp-copy-code" class="tiny-btn">Salin Kode</button>
+              <a id="insp-github-source" href="#" target="_blank" rel="noopener noreferrer" class="tiny-btn">Buka GitHub</a>
+            </div>
+          </div>
+          <pre class="insp-code-pre"><code id="insp-code">Memuat kode sumber...</code></pre>
+        </div>
+      </div>
+
+      <div class="modal-foot">
+        <button type="button" class="btn btn-glass" data-close-modal="inspector-modal">Tutup</button>
+        <button type="button" id="insp-install-btn" class="btn btn-primary">Pasang ke KonMik</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       MODAL 2: GOOGLE PLAY PROTECT 2-STEP VISUAL GUIDE
+       ================================================================ -->
+  <div id="playprotect-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="pp-title">
+    <div class="modal-panel modal-panel-lg">
+      <div class="modal-head">
+        <div>
+          <h3 id="pp-title">Panduan Mengatasi Play Protect</h3>
+          <p class="modal-sub">Cara melewati peringatan &ldquo;Aplikasi Diblokir&rdquo; saat instalasi APK di Android</p>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal="playprotect-modal" aria-label="Tutup panduan">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="pp-callout">
+          <strong>Mengapa Play Protect muncul?</strong>
+          <p>
+            Android menampilkan peringatan otomatis untuk seluruh APK luar (sideloading) di luar Play Store.
+            KonMik <strong>100% aman, bebas iklan pop-up, dan tanpa izin berbahaya</strong>.
+          </p>
+        </div>
+
+        <div class="pp-steps-grid">
+          <div class="pp-step-card">
+            <div class="pp-step-top">
+              <span class="badge-ember">Langkah 1</span>
+              <small>Buka Pilihan Tersembunyi</small>
+            </div>
+            <div class="pp-img-wrap">
+              <img src="assets/images/guide/step1_card.jpg" alt="Langkah 1 Play Protect: Ketuk Detail selengkapnya" />
+            </div>
+            <h4>Ketuk &ldquo;Detail selengkapnya &or;&rdquo;</h4>
+            <p>Pada jendela Play Protect, ketuk tulisan berpanah bawah untuk menampilkan opsi instalasi lanjutan.</p>
+          </div>
+
+          <div class="pp-step-card">
+            <div class="pp-step-top">
+              <span class="badge-safe">Langkah 2</span>
+              <small class="text-danger">Jangan klik tombol Oke</small>
+            </div>
+            <div class="pp-img-wrap">
+              <img src="assets/images/guide/step2_card.jpg" alt="Langkah 2 Play Protect: Ketuk Tetap instal" />
+            </div>
+            <h4>Ketuk &ldquo;Tetap instal&rdquo;</h4>
+            <p>Pilih <strong>Tetap instal</strong> untuk menyelesaikan pemasangan. Jangan tekan tombol biru &ldquo;Oke&rdquo; karena akan membatalkan instalasi.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-foot">
+        <button type="button" class="btn btn-glass" data-close-modal="playprotect-modal">Tutup</button>
+        <a id="pp-apk-main" href="#" class="btn btn-primary">Download APK Utama (64-bit)</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Stack -->
+  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+  <!-- Pre-Hydrated Snapshot (enables instant zero-latency render & offline file:// support) -->
+  <script>
+    window.__KONMIK_CONFIG__ = {"$schema":"./schemas/site.config.schema.json","site":{"name":"KonMik Extension Hub","shortName":"KonMik Hub","tagline":"Katalog Ekstensi Modular \u0026 Portal Ekosistem KonMik","description":"Katalog ekstensi JavaScript modular pilihan untuk aplikasi baca komik \u0026 novel KonMik Android — lengkap dengan 1-Tap Pasang, dokumentasi developer, dan rilis APK resmi.","owner":"thecoldel","ownerUrl":"https://github.com/thecoldel","repoOwner":"thecoldel","repoName":"KonMik-Extension","repoBranch":"main","repoUrl":"https://github.com/thecoldel/KonMik-Extension","siteUrl":"https://konmik-extension.vercel.app","officialSiteUrl":"https://konmik.konkon.id","language":"id","region":"ID","copyrightYear":2026},"brand":{"themeName":"Citsune Obsidian \u0026 Fox Ember","primaryColor":"#ff7a00","accentAmber":"#ffb347","backgroundColor":"#090705","surfaceColor":"#15100c","logoImage":"assets/images/konmik-logo.png","mascotAvatar":"assets/images/citsune.jpg","mascotPose":"assets/images/citsune-pose.webp","bannerImage":"assets/images/banner-showcase.jpg"},"app":{"latestVersion":"1.6.2","githubReleaseApi":"https://api.github.com/repos/Faaizhamdhy/KonMik-Release/releases/latest","releasePageUrl":"https://github.com/Faaizhamdhy/KonMik-Release","downloads":{"main64":{"label":"Versi Utama (64-bit)","size":"~37 MB","note":"Rekomendasi untuk kebanyakan HP Android modern","url":"https://github.com/Faaizhamdhy/KonMik-Release/releases/latest/download/KonMik.apk"},"arm32":{"label":"Versi ARM 32-bit","size":"~36 MB","note":"Untuk perangkat Android lama / non-arm64","url":"https://github.com/Faaizhamdhy/KonMik-Release/releases/latest/download/KonMik-armeabi-v7a.apk"},"universal":{"label":"Versi Universal (Anti-Gagal)","size":"~99 MB","note":"Mendukung semua arsitektur HP \u0026 emulator","url":"https://github.com/Faaizhamdhy/KonMik-Release/releases/latest/download/KonMik-Universal.apk"}}},"community":{"discordUrl":"https://discord.gg/DYD7PtzQrd","whatsappUrl":"https://chat.whatsapp.com/C0yDtiNTcmV05s4jQwPXNA","officialWebRepo":"https://github.com/Faaizhamdhy/KonMik_web","officialExtensionRepo":"https://github.com/Faaizhamdhy/KonMIk-Extension-","apiBaseUrl":"https://api.konkon.id"},"catalog":{"includeCommunityExtensions":true,"enableLiveApiSync":false,"showNsfwToggle":true,"defaultSort":"featured","enableOneTapInstall":true,"deepLinkScheme":"konmik://extension/install"},"builtinSources":["Shinigami","Kiryuu","Komikindo","Ikiru","Komiknesia","Ainz Scans","VoraToon","MangaDex","Luvyaa","KonMik Originals"],"screenshots":[{"id":"home","title":"Beranda Interaktif","tagline":"Eksplorasi Ribuan Komik Tanpa Batas","desc":"Temukan update terbaru, judul trending terpanas, filter genre lengkap, dan navigasi instan yang ringan.","image":"assets/images/screenshots/ss_home.jpg","accent":"#ff7a00","highlights":["Rekomendasi harian \u0026 update komik terkini","Navigasi cepat, gelap, dan nyaman di mata"]},{"id":"reader","title":"Mode Baca Ultra HD","tagline":"Pengalaman Membaca Mulus Tanpa Jeda","desc":"Infinite scroll antar-bab tanpa loading, mode vertikal \u0026 Manga horizontal (RTL/LTR), invert malam, serta DoH anti-blokir.","image":"assets/images/screenshots/ss_reader.jpg","accent":"#a855f7","highlights":["Infinite scroll mulus tanpa pop-up iklan","Cloudflare DoH bawaan tanpa perlu VPN"]},{"id":"detail","title":"Detail \u0026 Ganti Server","tagline":"Informasi Lengkap \u0026 Switch 1-Klik","desc":"Cek sinopsis, rating, dan daftar bab lengkap. Pindah server baca instan bila sumber bermasalah atau unduh offline.","image":"assets/images/screenshots/ss_detail.jpg","accent":"#f59e0b","highlights":["Pindah server sumber komik 1-klik","Tandai progres bab \u0026 simpan folder kustom"]},{"id":"citsune","title":"Asisten AI Citsune","tagline":"Teman Cerdas Pendamping Bacamu","desc":"Minta rekomendasi judul sesuai mood harian atau rekap cepat jalan cerita bab sebelumnya dalam hitungan detik.","image":"assets/images/screenshots/ss_citsune.jpg","accent":"#22c55e","highlights":["Rekomendasi komik cerdas sesuai selera","Rekap alur bab sebelumnya secara instan"]},{"id":"collection","title":"Koleksi \u0026 Offline CBZ","tagline":"Rak Pribadi Rapi \u0026 Hemat Kuota","desc":"Kelompokkan manga favorit, sinkronisasi otomatis ke cloud, dan nikmati unduhan offline lengkap dengan format .cbz.","image":"assets/images/screenshots/ss_collection.jpg","accent":"#38bdf8","highlights":["Sinkronisasi bookmark \u0026 riwayat cloud","Dukungan baca offline \u0026 arsip CBZ"]},{"id":"leaderboard","title":"Klan \u0026 Peringkat","tagline":"Adu Dedikasi \u0026 Bangun Klanmu","desc":"Rawat streak harian, kumpulkan KonPoin gratis setiap chapter, dan naikkan level klan di leaderboard Indonesia.","image":"assets/images/screenshots/ss_leaderboard.jpg","accent":"#fbbf24","highlights":["Leaderboard mingguan, bulanan \u0026 sepanjang masa","Sistem donasi klan \u0026 bonus streak harian"]},{"id":"profile","title":"Profil \u0026 Gacha Border","tagline":"Ekspresikan Identitas Komunitasmu","desc":"Tukar KonPoin untuk gacha border avatar animasi bercahaya, badge kehormatan, dan kustomisasi profil unik.","image":"assets/images/screenshots/ss_profile.jpg","accent":"#ec4899","highlights":["Border avatar animasi bercahaya eksklusif","KonPoin gratis otomatis dari membaca"]}]};
+    window.__KONMIK_CATALOG__ = [{"id":"ext_wurmz","pkg":"ext_wurmz","name":"Wurmz","author":"thecoldel","version":"2.9.1","type":"comic","lang":"id","status":"aman","nsfw":0,"featured":true,"source_group":"personal","color":"#FF7A00","file":"extensions/ext_wurmz.js","local_source":"extensions/ext_wurmz.js","icon":"https://wurmz.net/favicon.ico","website":"https://wurmz.net","raw_url":"https://gist.githubusercontent.com/thecoldel/934363a459f6de5e3d2b73085bbc6b4a/raw/wurmz.js","source_url":"https://github.com/thecoldel/KonMik-Extension/blob/main/extensions/ext_wurmz.js","description":"Ekstensi komik pilihan buatan thecoldel untuk Wurmz dengan dekoder HTML penuh, ekstraksi waktu rilis chapter akurat, dan fallback CDN berlapis.","tags":["Manhwa","Manga","Sub Indo","thecoldel","Stabil"],"updated_at":"2026-12-10"},{"id":"ext_cgbum","pkg":"ext_cgbum","name":"Cgbum","author":"thecoldel","version":"1.1.0","type":"comic","lang":"id","status":"aman","nsfw":0,"featured":true,"source_group":"personal","color":"#F59E0B","file":"extensions/ext_cgbum.js","local_source":"extensions/ext_cgbum.js","icon":"https://cgbum.com/favicon.ico","website":"https://cgbum.com/","raw_url":"https://gist.githubusercontent.com/thecoldel/30313251beb853c83da0efb231a2c695/raw/cgbum.js","source_url":"https://github.com/thecoldel/KonMik-Extension/blob/main/extensions/ext_cgbum.js","description":"Scraper komik Cgbum ringan karya thecoldel dengan dukungan pencarian ganda, parser chapter grid rapi, dan pembacaan atribut data-url berkecepatan tinggi.","tags":["Komik","Manhua","Sub Indo","thecoldel","Ringan"],"updated_at":"2026-12-10"},{"id":"ext_westmanga","pkg":"ext_westmanga","name":"Westmanga","author":"Official Community","version":"1.0.0","type":"comic","lang":"id","status":"aman","nsfw":0,"featured":false,"source_group":"community","color":"#E67E22","file":"westmanga.js","local_source":null,"icon":"https://v1.westmanga.my/favicon.ico","website":"https://v1.westmanga.my","raw_url":"https://raw.githubusercontent.com/Faaizhamdhy/KonMIk-Extension-/main/westmanga.js","source_url":"https://github.com/Faaizhamdhy/KonMIk-Extension-/blob/main/westmanga.js","description":"Koleksi komik manga, manhwa \u0026 manhua terlengkap bahasa Indonesia dengan update harian cepat dan stabil.","tags":["Manga","Manhwa","Sub Indo","Populer"],"updated_at":"2026-11-21"},{"id":"ext_rosyscans","pkg":"ext_rosyscans","name":"Rosyscans","author":"Rosy Scans","version":"1.0.0","type":"comic","lang":"id","status":"aman","nsfw":0,"featured":false,"source_group":"community","color":"#E91E63","file":"rosyscans.js","local_source":null,"icon":"https://www.google.com/s2/favicons?domain=rosyscans.com\u0026sz=128","website":"https://rosyscans.com","raw_url":"https://raw.githubusercontent.com/Faaizhamdhy/KonMIk-Extension-/main/rosyscans.js","source_url":"https://github.com/Faaizhamdhy/KonMIk-Extension-/blob/main/rosyscans.js","description":"Scantrad komik manhwa \u0026 manhua aksi romantis berkualitas HD dengan terjemahan bahasa Indonesia rapi.","tags":["Manhwa","Action","Romance","Sub Indo"],"updated_at":"2026-11-21"},{"id":"ext_comicaso","pkg":"ext_comicaso","name":"Comicaso","author":"Community Scraper","version":"1.0.0","type":"comic","lang":"id","status":"aman","nsfw":0,"featured":false,"source_group":"community","color":"#9C27B0","file":"comicaso.js","local_source":null,"icon":"https://www.google.com/s2/favicons?domain=comicaso.com\u0026sz=128","website":"https://comicaso.com","raw_url":"https://raw.githubusercontent.com/Faaizhamdhy/KonMIk-Extension-/main/comicaso.js","source_url":"https://github.com/Faaizhamdhy/KonMIk-Extension-/blob/main/comicaso.js","description":"Pusat baca komik sub Indo dengan ribuan judul manga terbaru, navigasi chapter mulus, dan layout bersih.","tags":["All Genre","Manga","Manhua","Sub Indo"],"updated_at":"2026-11-21"},{"id":"ext_webtoon","pkg":"ext_webtoon","name":"LINE Webtoon ID","author":"Official Webtoon Scraper","version":"1.0.0","type":"comic","lang":"id","status":"aman","nsfw":0,"featured":true,"source_group":"community","color":"#00D564","file":"webtoon.js","local_source":null,"icon":"https://webtoons-static.pstatic.net/image/favicon/favicon.ico?dt=2017082301","website":"https://www.webtoons.com/id/","raw_url":"https://raw.githubusercontent.com/Faaizhamdhy/KonMIk-Extension-/main/webtoon.js","source_url":"https://github.com/Faaizhamdhy/KonMIk-Extension-/blob/main/webtoon.js","description":"Ekstensi scraper resmi LINE Webtoon Indonesia. Gambar full-color jernih dengan update langsung dari sumber resmi.","tags":["Webtoon","Official","Full Color","Sub Indo"],"updated_at":"2026-11-21"},{"id":"ext_indowebnovel","pkg":"ext_indowebnovel","name":"IndoWebNovel","author":"Novel Community","version":"1.0.0","type":"novel","lang":"id","status":"aman","nsfw":0,"featured":false,"source_group":"community","color":"#6366F1","file":"indowebnovel.js","local_source":null,"icon":"https://www.google.com/s2/favicons?domain=indowebnovel.id\u0026sz=128","website":"https://indowebnovel.id","raw_url":"https://raw.githubusercontent.com/Faaizhamdhy/KonMIk-Extension-/main/indowebnovel.js","source_url":"https://github.com/Faaizhamdhy/KonMIk-Extension-/blob/main/indowebnovel.js","description":"Gudang web novel terjemahan bahasa Indonesia terlengkap: Wuxia, Xianxia, Korean Light Novel, dan novel lokal.","tags":["Web Novel","Xianxia","Light Novel","Sub Indo"],"updated_at":"2026-11-21"}];
+    window.__KONMIK_CODES__ = {"ext_wurmz":"// ID: ext_wurmz\r\n// NAME: Wurmz\r\n// VERSION: 2.9.1\r\n// COLOR: #FF7A00\r\n// ICON: https://wurmz.net/favicon.ico\r\n// REFERER: https://wurmz.net/\r\n\r\nconst BASE_URL = 'https://wurmz.net';\r\nconst USER_AGENT = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36';\r\n\r\nconst headers = {\r\n    'User-Agent': USER_AGENT,\r\n    'Referer': BASE_URL + '/',\r\n};\r\n\r\nfunction cleanPath(path) {\r\n    if (!path) return '';\r\n    let cleaned = path.replace(/^https?:\\/\\/[^\\/]+/, '').replace(/^\\/+/, '');\r\n    if (cleaned.startsWith('detail/')) {\r\n        cleaned = cleaned.substring(7);\r\n    }\r\n    return cleaned;\r\n}\r\n\r\n// FUNGSI BARU: Untuk mengubah simbol HTML seperti \u0026#x27; dan \u0026amp; menjadi teks normal\r\nfunction decodeHTML(str) {\r\n    if (!str) return '';\r\n    return str\r\n        .replace(/\u0026#(\\d+);/g, (match, dec) =\u003e String.fromCharCode(dec))          // Mengubah angka desimal\r\n        .replace(/\u0026#x([0-9a-fA-F]+);/g, (match, hex) =\u003e String.fromCharCode(parseInt(hex, 16))) // Mengubah angka hex (seperti \u0026#x27;)\r\n        .replace(/\u0026amp;/g, '\u0026')\r\n        .replace(/\u0026lt;/g, '\u003c')\r\n        .replace(/\u0026gt;/g, '\u003e')\r\n        .replace(/\u0026quot;/g, '\"')\r\n        .replace(/\u0026#39;/g, \"'\")\r\n        .replace(/\u0026nbsp;/g, ' ');\r\n}\r\n\r\nconst KonmikExtension = {\r\n    // -- 1. Memuat daftar komik --\r\n    async getList(page, query, filters) {\r\n        const pageNum = page || 1;\r\n        let url = `${BASE_URL}/?page=${pageNum}`;\r\n        \r\n        if (query) {\r\n            url = `${BASE_URL}/search?q=${encodeURIComponent(query)}\u0026page=${pageNum}`;\r\n        } else if (filters \u0026\u0026 filters.type) {\r\n            url += `\u0026type=${encodeURIComponent(filters.type.toLowerCase())}`;\r\n        }\r\n        \r\n        const res = await fetch(url, { headers });\r\n        if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);\r\n        const html = await res.text();\r\n        \r\n        const mangaList = [];\r\n        const regex = /\u003carticle class=\"comic-card group[^\u003e]*\u003e.*?href=\"\\/detail\\/([^\"]+)\".*?\u003cimg[^\u003e]+src=\"([^\"]+)\".*?\u003ch2 class=\"comic-title[^\u003e]*\u003e(.*?)\u003c\\/h2\u003e/gs;\r\n        \r\n        let match;\r\n        while ((match = regex.exec(html)) !== null) {\r\n            let id = cleanPath(match[1]);\r\n            let coverUrl = match[2];\r\n            let title = match[3].replace(/\u003c[^\u003e]*\u003e/g, '').trim();\r\n            \r\n            // PERBAIKAN: Terapkan fungsi decode pada judul di daftar\r\n            title = decodeHTML(title);\r\n            \r\n            if (!coverUrl.startsWith('http')) {\r\n                coverUrl = BASE_URL + coverUrl;\r\n            }\r\n            \r\n            mangaList.push({\r\n                id: id,\r\n                title: title,\r\n                cover_url: coverUrl,\r\n                rating: '0.0',\r\n                views: '-'\r\n            });\r\n        }\r\n        \r\n        return { manga_list: mangaList };\r\n    },\r\n\r\n    // -- 2. Memuat detail info komik \u0026 seluruh chapter --\r\n    async getDetail(slug) {\r\n        const cleanSlug = cleanPath(slug);\r\n        const url = `${BASE_URL}/detail/${cleanSlug}`;\r\n        \r\n        const res = await fetch(url, { headers });\r\n        if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);\r\n        const html = await res.text();\r\n\r\n        // Cover\r\n        let coverUrl = '';\r\n        const coverMatch = html.match(/\u003cdiv class=\"cover-frame\"\u003e.*?\u003cimg[^\u003e]+src=\"([^\"]+)\"/);\r\n        if (coverMatch) {\r\n            coverUrl = coverMatch[1];\r\n            if (!coverUrl.startsWith('http')) coverUrl = BASE_URL + coverUrl;\r\n        }\r\n\r\n        // Judul Utama\r\n        let title = cleanSlug;\r\n        const titleMatch = html.match(/\u003ch1[^\u003e]*\u003e(.*?)\u003c\\/h1\u003e/);\r\n        if (titleMatch) {\r\n            title = titleMatch[1].replace(' Bahasa Indonesia', '').trim();\r\n            // PERBAIKAN: Terapkan fungsi decode pada judul di halaman detail\r\n            title = decodeHTML(title); \r\n        }\r\n\r\n        // Deskripsi\r\n        let description = 'Tidak ada deskripsi';\r\n        const descMatch = html.match(/\u003cp class=\"text-sm text-muted leading-relaxed\"\u003e(.*?)\u003c\\/p\u003e/);\r\n        if (descMatch) {\r\n            description = descMatch[1].trim();\r\n            // PERBAIKAN: Terapkan juga pada deskripsi agar simbol-simbolnya rapi\r\n            description = decodeHTML(description);\r\n        }\r\n\r\n        // Author\r\n        let author = '?';\r\n        const authorMatch = html.match(/Oleh \u003c!-- --\u003e(.*?)\u003c!-- --\u003e/);\r\n        if (authorMatch) author = authorMatch[1].trim();\r\n\r\n        // Genre\r\n        let genres = [];\r\n        const genreRegex = /\u003ca href=\"\\/genre\\/[^\"]+\" class=\"chip\"\u003e(.*?)\u003c\\/a\u003e/g;\r\n        let gMatch;\r\n        while ((gMatch = genreRegex.exec(html)) !== null) {\r\n            // Decode nama genre jika ada simbol\r\n            genres.push(decodeHTML(gMatch[1].trim())); \r\n        }\r\n\r\n        // --- Ekstraksi Bab \u0026 Waktu Rilis ---\r\n        let chapters = [];\r\n        const seenChapters = new Set();\r\n        const chapterDateMap = {};\r\n\r\n        const rowRegex = /href=[\"'][^\"']*\\/chapter\\/([^\"'\\?#]+)[\"'][^\u003e]*\u003e(.*?)\u003c\\/a\u003e/gs;\r\n        let rMatch;\r\n        while ((rMatch = rowRegex.exec(html)) !== null) {\r\n            const chNum = rMatch[1].trim();\r\n            const innerHtml = rMatch[2];\r\n            const timeMatch = innerHtml.match(/\u003c(?:span|time)[^\u003e]*class=[\"'][^\"']*ch-time[^\"']*[\"'][^\u003e]*\u003e(.*?)\u003c\\/(?:span|time)\u003e/s) ||\r\n                              innerHtml.match(/\u003c(?:span|time)[^\u003e]*\u003e(.*?)\u003c\\/(?:span|time)\u003e/s);\r\n            let timeStr = '';\r\n            if (timeMatch) {\r\n                let cleaned = timeMatch[1].replace(/\u003c[^\u003e]*\u003e/g, '').replace(/\u003c!-- --\u003e/g, '').trim();\r\n                let lower = cleaned.toLowerCase();\r\n                if (cleaned \u0026\u0026 !lower.startsWith('ch.') \u0026\u0026 !lower.startsWith('chapter')) {\r\n                    timeStr = cleaned;\r\n                }\r\n            }\r\n            if (chNum \u0026\u0026 timeStr) {\r\n                chapterDateMap[chNum] = timeStr;\r\n            }\r\n        }\r\n\r\n        const safeHtml = html.replace(/\\\\\"/g, '\"').replace(/\\\\\\//g, '/');\r\n        const labelRegex = /\"chapter_label\"\\s*:\\s*(\"[^\"]+\"|\\d+)/g;\r\n        const allLabels = [];\r\n        let lMatch;\r\n        while ((lMatch = labelRegex.exec(safeHtml)) !== null) {\r\n            let num = lMatch[1].replace(/\"/g, '').trim();\r\n            if (num \u0026\u0026 !allLabels.includes(num)) {\r\n                allLabels.push(num);\r\n            }\r\n        }\r\n\r\n        if (allLabels.length === 0) {\r\n            const hrefRegex = /href=[\"'][^\"']*\\/chapter\\/([^\"'\\?#]+)[\"']/g;\r\n            let hMatch;\r\n            while ((hMatch = hrefRegex.exec(html)) !== null) {\r\n                let num = hMatch[1].trim();\r\n                if (num \u0026\u0026 !allLabels.includes(num)) {\r\n                    allLabels.push(num);\r\n                }\r\n            }\r\n        }\r\n\r\n        for (const chNum of allLabels) {\r\n            const chId = `${cleanSlug}/chapter/${chNum}`;\r\n            if (!seenChapters.has(chId)) {\r\n                seenChapters.add(chId);\r\n                chapters.push({\r\n                    id: chId,\r\n                    title: `Chapter ${chNum}`,\r\n                    date: chapterDateMap[chNum] || ''\r\n                });\r\n            }\r\n        }\r\n\r\n        return {\r\n            title: title,\r\n            cover_url: coverUrl,\r\n            description: description,\r\n            rating: '0.0',\r\n            views: '-',\r\n            genres: genres,\r\n            author: author,\r\n            artist: \"?\",\r\n            chapters: chapters\r\n        };\r\n    },\r\n\r\n    // -- 3. Memuat gambar saat chapter dibaca --\r\n    async getChapterImages(chapterId) {\r\n        const cleanChapterId = cleanPath(chapterId);\r\n        const url = `${BASE_URL}/detail/${cleanChapterId}`;\r\n        const res = await fetch(url, { headers });\r\n        if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);\r\n        const html = await res.text();\r\n        const images = [];\r\n        const seen = new Set();\r\n        const safeHtml = html.replace(/\\\\\"/g, '\"').replace(/\\\\\\//g, '/');\r\n        \r\n        const cdnRegex = /https?:\\/\\/cdn\\d*\\.wurmz\\.net\\/img\\/[^\\s\"'\\s\\)\\\u003e\\\\]+/g;\r\n        let match;\r\n        while ((match = cdnRegex.exec(safeHtml)) !== null) {\r\n            let cleanUrl = match[0];\r\n            if (!cleanUrl.includes('cover') \u0026\u0026 !seen.has(cleanUrl)) {\r\n                seen.add(cleanUrl);\r\n                images.push(cleanUrl);\r\n            }\r\n        }\r\n        \r\n        if (images.length === 0) {\r\n            const jsonMatch = safeHtml.match(/\"images\"\\s*:\\s*(\\[[^\\]]+\\])/);\r\n            if (jsonMatch) {\r\n                const urlRegex = /https?:\\/\\/[^\\s\"'\\\\]+/g;\r\n                let uMatch;\r\n                while ((uMatch = urlRegex.exec(jsonMatch[1])) !== null) {\r\n                    let cleanUrl = uMatch[0];\r\n                    if (!cleanUrl.includes('cover') \u0026\u0026 !seen.has(cleanUrl)) {\r\n                        seen.add(cleanUrl);\r\n                        images.push(cleanUrl);\r\n                    }\r\n                }\r\n            }\r\n        }\r\n        \r\n        if (images.length === 0) {\r\n            const imgTagRegex = /\u003cimg[^\u003e]+src=[\"'](https?:\\/\\/[^\"']+)[\"']/g;\r\n            while ((match = imgTagRegex.exec(safeHtml)) !== null) {\r\n                let src = match[1];\r\n                if ((src.includes('wurmz.net') || src.includes('cdn')) \u0026\u0026 !src.includes('cover') \u0026\u0026 !seen.has(src)) {\r\n                    seen.add(src);\r\n                    images.push(src);\r\n                }\r\n            }\r\n        }\r\n        return images;\r\n    }\r\n};\r\n","ext_cgbum":"// ID: ext_cgbum\r\n// NAME: Cgbum\r\n// VERSION: 1.1.0\r\n// COLOR: #FF7A00\r\n// ICON: https://cgbum.com/favicon.ico\r\n// REFERER: https://cgbum.com/\r\n\r\nconst BASE_URL = 'https://cgbum.com';\r\nconst USER_AGENT = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36';\r\n\r\nconst headers = {\r\n    'User-Agent': USER_AGENT,\r\n    'Referer': BASE_URL + '/',\r\n    'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8',\r\n};\r\n\r\nfunction cleanPath(path) {\r\n    if (!path) return '';\r\n    let cleaned = path.replace(/^https?:\\/\\/[^\\/]+/, '').replace(/^\\/+/, '');\r\n    \r\n    // Menghapus prefix /komik/ jika ada\r\n    if (cleaned.startsWith('komik/')) {\r\n        cleaned = cleaned.substring(6);\r\n    }\r\n    \r\n    // Menghapus awalan /baca/ jika itu link chapter\r\n    if (cleaned.startsWith('baca/')) {\r\n        cleaned = cleaned.substring(5);\r\n    }\r\n\r\n    if (cleaned.endsWith('/')) {\r\n        cleaned = cleaned.slice(0, -1);\r\n    }\r\n    return cleaned;\r\n}\r\n\r\nfunction decodeHTML(str) {\r\n    if (!str) return '';\r\n    return str\r\n        .replace(/\u0026#(\\d+);/g, (match, dec) =\u003e String.fromCharCode(dec))\r\n        .replace(/\u0026#x([0-9a-fA-F]+);/g, (match, hex) =\u003e String.fromCharCode(parseInt(hex, 16)))\r\n        .replace(/\u0026amp;/g, '\u0026')\r\n        .replace(/\u0026lt;/g, '\u003c')\r\n        .replace(/\u0026gt;/g, '\u003e')\r\n        .replace(/\u0026quot;/g, '\"')\r\n        .replace(/\u0026#39;/g, \"'\")\r\n        .replace(/\u0026nbsp;/g, ' ');\r\n}\r\n\r\nconst KonmikExtension = {\r\n    // -- 1. Memuat daftar komik \u0026 pencarian --\r\n    async getList(page, query, filters) {\r\n        const pageNum = page || 1;\r\n        let url = `${BASE_URL}/daftar-komik?page=${pageNum}`;\r\n        \r\n        if (query) {\r\n            url = `${BASE_URL}/cari?q=${encodeURIComponent(query)}\u0026page=${pageNum}`;\r\n        }\r\n        \r\n        const res = await fetch(url, { headers });\r\n        if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);\r\n        const html = await res.text();\r\n        \r\n        const mangaList = [];\r\n        \r\n        // Regex menangkap seluruh kotak komik dari class=\"comic-card\"\r\n        const cardRegex = /\u003carticle class=\"comic-card[^\u003e]*\u003e[\\s\\S]*?\u003ca href=\"([^\"]*\\/komik\\/[^\"]+)\"[^\u003e]*\u003e[\\s\\S]*?\u003cimg[^\u003e]+src=\"([^\"]+)\"[\\s\\S]*?\u003ch3 class=\"comic-card-title\"[^\u003e]*\u003e\u003ca[^\u003e]*\u003e(.*?)\u003c\\/a\u003e/gs;\r\n        \r\n        let match;\r\n        while ((match = cardRegex.exec(html)) !== null) {\r\n            let fullUrl = match[1];\r\n            let id = cleanPath(fullUrl);\r\n            let coverUrl = match[2].trim();\r\n            let title = decodeHTML(match[3].replace(/\u003c[^\u003e]*\u003e/g, '').trim());\r\n            \r\n            if (!coverUrl.startsWith('http')) {\r\n                coverUrl = BASE_URL + coverUrl;\r\n            }\r\n            \r\n            if (id \u0026\u0026 title \u0026\u0026 !mangaList.some(m =\u003e m.id === id)) {\r\n                mangaList.push({\r\n                    id: id,\r\n                    title: title,\r\n                    cover_url: coverUrl,\r\n                    rating: '0.0',\r\n                    views: '-'\r\n                });\r\n            }\r\n        }\r\n        \r\n        // Fallback pencarian (Jika pola pencarian beda dengan pola daftar)\r\n        if (mangaList.length === 0) {\r\n            const backupRegex = /\u003ca class=\"home-rec-card\"[^\u003e]+href=\"([^\"]*\\/komik\\/[^\"]+)\"[^\u003e]*\u003e[\\s\\S]*?\u003cimg[^\u003e]+src=\"([^\"]+)\"[\\s\\S]*?\u003ch3\u003e(.*?)\u003c\\/h3\u003e/gs;\r\n            while ((match = backupRegex.exec(html)) !== null) {\r\n                let id = cleanPath(match[1]);\r\n                let coverUrl = match[2].trim();\r\n                let title = decodeHTML(match[3].replace(/\u003c[^\u003e]*\u003e/g, '').trim());\r\n                \r\n                if (id \u0026\u0026 !mangaList.some(m =\u003e m.id === id)) {\r\n                    mangaList.push({ id, title, cover_url: coverUrl, rating: '0.0', views: '-' });\r\n                }\r\n            }\r\n        }\r\n        \r\n        return { manga_list: mangaList };\r\n    },\r\n\r\n    // -- 2. Memuat detail info komik \u0026 seluruh chapter --\r\n    async getDetail(slug) {\r\n        const cleanSlug = cleanPath(slug);\r\n        const url = `${BASE_URL}/komik/${cleanSlug}`;\r\n        \r\n        const res = await fetch(url, { headers });\r\n        if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);\r\n        const html = await res.text();\r\n\r\n        // Cover Komik\r\n        let coverUrl = '';\r\n        const coverMatch = html.match(/\u003cdiv class=\"comic-cover\"[^\u003e]*\u003e[\\s\\S]*?\u003cimg[^\u003e]+src=\"([^\"]+)\"/);\r\n        if (coverMatch) {\r\n            coverUrl = coverMatch[1].trim();\r\n            if (!coverUrl.startsWith('http')) coverUrl = BASE_URL + coverUrl;\r\n        }\r\n\r\n        // Judul Utama\r\n        let title = cleanSlug;\r\n        const titleMatch = html.match(/\u003ch1\u003e(.*?)\u003c\\/h1\u003e/);\r\n        if (titleMatch) {\r\n            title = decodeHTML(titleMatch[1].replace('Bahasa Indonesia', '').replace(/\u003c[^\u003e]*\u003e/g, '').trim());\r\n        }\r\n\r\n        // Deskripsi\r\n        let description = 'Tidak ada deskripsi';\r\n        const descMatch = html.match(/\u003cdiv class=\"synopsis-content\"\u003e([\\s\\S]*?)\u003c\\/div\u003e/);\r\n        if (descMatch) {\r\n            description = decodeHTML(descMatch[1].replace(/\u003c[^\u003e]*\u003e/g, '').trim());\r\n        }\r\n\r\n        // Author\r\n        let author = '?';\r\n        const authorMatch = html.match(/\u003cspan class=\"meta-label\"\u003eAuthor\u003c\\/span\u003e\u003cspan class=\"meta-value\"\u003e(.*?)\u003c\\/span\u003e/);\r\n        if (authorMatch) author = decodeHTML(authorMatch[1].trim());\r\n\r\n        // Genre\r\n        let genres = [];\r\n        const genreRegex = /\u003ca href=\"[^\"]*\\/genre\\/[^\"]*\" class=\"genre-pill\"\u003e(.*?)\u003c\\/a\u003e/g;\r\n        let gMatch;\r\n        while ((gMatch = genreRegex.exec(html)) !== null) {\r\n            genres.push(decodeHTML(gMatch[1].trim()));\r\n        }\r\n\r\n        // --- Ekstraksi Chapter ---\r\n        let chapters = [];\r\n        const seenChapters = new Set();\r\n        \r\n        // Membaca link chapter dari dalam \u003cdiv class=\"chapter-grid\"\u003e\r\n        const chapterRegex = /\u003ca href=\"([^\"]*\\/baca\\/[^\"]+)\" class=\"ch-grid-item\"[^\u003e]*title=\"([^\"]+)\"\u003e/g;\r\n        \r\n        let cMatch;\r\n        while ((cMatch = chapterRegex.exec(html)) !== null) {\r\n            let chUrl = cMatch[1];\r\n            let chTitle = decodeHTML(cMatch[2].trim());\r\n            let chId = cleanPath(chUrl); // Menghasilkan format {slug}/chapter/{nomor}\r\n\r\n            if (chId \u0026\u0026 !seenChapters.has(chId)) {\r\n                seenChapters.add(chId);\r\n                chapters.push({\r\n                    id: chId,\r\n                    title: chTitle,\r\n                    date: ''\r\n                });\r\n            }\r\n        }\r\n\r\n        return {\r\n            title: title,\r\n            cover_url: coverUrl,\r\n            description: description,\r\n            rating: '0.0',\r\n            views: '-',\r\n            genres: genres,\r\n            author: author,\r\n            artist: '?',\r\n            chapters: chapters\r\n        };\r\n    },\r\n\r\n    // -- 3. Memuat gambar saat chapter dibaca --\r\n    async getChapterImages(chapterId) {\r\n        const cleanChapterId = cleanPath(chapterId);\r\n        const url = `${BASE_URL}/baca/${cleanChapterId}`;\r\n        \r\n        const res = await fetch(url, { headers });\r\n        if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);\r\n        const html = await res.text();\r\n        \r\n        const images = [];\r\n        const seen = new Set();\r\n        \r\n        // Pada Cgbum, URL gambar disimpan di atribut data-url pada elemen .page-container\r\n        const dataUrlRegex = /\u003cdiv class=\"page-container\"[^\u003e]*data-url=\"([^\"]+)\"/g;\r\n        let match;\r\n        \r\n        while ((match = dataUrlRegex.exec(html)) !== null) {\r\n            let src = match[1].trim();\r\n            if (src \u0026\u0026 !seen.has(src)) {\r\n                seen.add(src);\r\n                images.push(src);\r\n            }\r\n        }\r\n        \r\n        // Fallback jika fallback image langsung diload di \u003cimg\u003e\r\n        if (images.length === 0) {\r\n            const fallbackImgRegex = /\u003cdiv class=\"page-container\"[^\u003e]*\u003e[\\s\\S]*?\u003cimg[^\u003e]+(?:data-src|src)=\"([^\"]+)\"/g;\r\n            while ((match = fallbackImgRegex.exec(html)) !== null) {\r\n                let src = match[1].trim();\r\n                if (src \u0026\u0026 !seen.has(src)) {\r\n                    seen.add(src);\r\n                    images.push(src);\r\n                }\r\n            }\r\n        }\r\n        \r\n        return images;\r\n    }\r\n};\r\n"};
+  </script>
+  <script src="assets/app.js" defer></script>
 </body>
 </html>
